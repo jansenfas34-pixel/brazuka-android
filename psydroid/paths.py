@@ -5,6 +5,8 @@ from pathlib import Path
 
 LOCAL = Path(os.environ["LOCALAPPDATA"])
 DEFAULT_HOME = LOCAL / "PsyDroid"
+# New installations keep the Android SDK, images and instances on drive D.
+PREFERRED_HOME = Path("D:/PsyDroid")
 # The folder PsyDroid keeps its files in can be moved to another drive. Where it went is written here,
 # and this one file always stays in the default folder
 LOCATION = DEFAULT_HOME / "location.txt"
@@ -19,8 +21,13 @@ def chosen_home():
     try:
         text = LOCATION.read_text(encoding="utf-8").strip()
     except OSError:
+        text = ""
+    if text:
+        return Path(text)
+    # Preserve existing installations and data rather than silently migrating them.
+    if DEFAULT_HOME.exists():
         return DEFAULT_HOME
-    return Path(text) if text else DEFAULT_HOME
+    return PREFERRED_HOME
 
 
 HOME = chosen_home()
@@ -49,4 +56,7 @@ def moved():
 
 
 def home_missing():
+    if HOME == PREFERRED_HOME and not LOCATION.exists() and not os.environ.get("PSYDROID_HOME"):
+        # A new data directory need not exist yet, but the drive must be present.
+        return not HOME.parent.is_dir()
     return moved() and not HOME.is_dir()

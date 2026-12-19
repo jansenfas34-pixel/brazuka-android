@@ -13,7 +13,7 @@ VersionInfoVersion={#AppVersion}.0
 VersionInfoCompany=PsyDroid
 VersionInfoDescription=PsyDroid Setup
 ; Program Files for everyone by default. The first page offers "just for me" to people without admin rights
-DefaultDirName={autopf}\PsyDroid
+DefaultDirName=D:\BrazukaAndroid
 DisableProgramGroupPage=yes
 PrivilegesRequired=admin
 PrivilegesRequiredOverridesAllowed=dialog

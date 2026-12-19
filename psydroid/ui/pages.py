@@ -600,7 +600,8 @@ class SetupPage(QWidget):
         self.action.setEnabled(False)
         self.legal = button("Read the Android SDK License", self.show_license, kind="link")
         self.legal.hide()
-        for widget in (self.title, self.text, self.detail, self.bar):
+        self.install_location = label(f"Arquivos do Android: {paths.HOME}", "Small", wrap=True)
+        for widget in (self.title, self.text, self.install_location, self.detail, self.bar):
             inner.addWidget(widget)
         inner.addSpacing(8)
         inner.addWidget(row(self.action, self.legal, None, spacing=4))

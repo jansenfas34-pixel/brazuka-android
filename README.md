@@ -22,7 +22,7 @@ You need Windows 10 or 11 (64-bit), Windows Hypervisor Platform turned on, curre
 - **Stays out of the way**: keep running in the tray, start with Windows, a shortcut that hides every window, mute, and stay on top.
 - **Careful with your data**: downloads are checksum-verified and resume safely, archives are unpacked in a staging folder, settings are written atomically, and a stalled first boot is stopped without erasing anything.
 
-New installations use `D:\PsyDroid` for the Android SDK, images, downloads and instances. The installer also proposes `D:\BrazukaAndroid` for the program; you can choose a different program folder during installation. An existing installation and any previously selected data folder are preserved, not migrated automatically. Use the existing storage move control in All instances to move existing Android data. A small location marker may remain in `%LOCALAPPDATA%\PsyDroid` after moving the data. Keep drive D available before opening the app.
+New installations use `D:\PsyDroid` for the Android SDK, images, downloads and instances. The installer also proposes `D:\BrazukaAndroid` for the program; you can choose a different program folder during installation. Existing files on the C: drive are left untouched, but without an explicitly selected data folder this version starts using D:; old Android instances are not migrated automatically. Any previously selected data folder is respected. Use the existing storage move control in All instances to move existing Android data. A small location marker may remain in `%LOCALAPPDATA%\PsyDroid` after moving the data. Keep drive D available before opening the app.
 
 To check the download, compare `Get-FileHash` of the ZIP in PowerShell with `SHA256SUMS.txt` from the same release.
 

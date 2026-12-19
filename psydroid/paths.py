@@ -24,9 +24,8 @@ def chosen_home():
         text = ""
     if text:
         return Path(text)
-    # Preserve existing installations and data rather than silently migrating them.
-    if DEFAULT_HOME.exists():
-        return DEFAULT_HOME
+    # A legacy folder may contain a failed or incomplete download. Keep it intact,
+    # but use drive D by default unless the user explicitly chose another folder.
     return PREFERRED_HOME
 
 

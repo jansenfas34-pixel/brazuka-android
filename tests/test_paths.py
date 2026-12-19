@@ -26,6 +26,12 @@ class AndroidLocationTests(unittest.TestCase):
         self.addCleanup(env.stop)
         os.environ.pop("PSYDROID_HOME", None)
 
+    def test_frame_file_uses_emulator_allowed_temporary_directory(self):
+        with patch.object(paths.tempfile, "gettempdir", return_value=str(self.new_home.parent)):
+            frame = paths.frame_file("box123")
+        self.assertEqual(frame, self.new_home.parent / "psydroid-box123.frame")
+        self.assertNotEqual(frame.parent, paths.DATA)
+
     def test_existing_old_folder_does_not_redirect_new_install_to_c(self):
         self.old_home.mkdir(parents=True)
         (self.old_home / "partial-download").write_text("preserve")

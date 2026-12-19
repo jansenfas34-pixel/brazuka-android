@@ -50,6 +50,12 @@ BUNDLE = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent.parent))
 ICON = BUNDLE / "assets" / "psydroid.ico"
 
 
+def frame_file(instance_id):
+    # The emulator only allows mapped frame files in its own temporary directories.
+    # This is transient display data; Android images and user data remain in HOME.
+    return Path(tempfile.gettempdir()) / f"psydroid-{instance_id}.frame"
+
+
 def moved():
     return HOME != DEFAULT_HOME
 
